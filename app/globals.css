@@ -1,26 +1,214 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Spring Garden Color Palette */
+  --background: #FAF6F1;
+  --foreground: #2E2A25;
+  --card: #FAF6F1;
+  --card-foreground: #2E2A25;
+  --popover: #FAF6F1;
+  --popover-foreground: #2E2A25;
+  --primary: #C5DEC5;
+  --primary-foreground: #2E2A25;
+  --secondary: #F2C4CE;
+  --secondary-foreground: #2E2A25;
+  --muted: #F2EDE8;
+  --muted-foreground: #6B5E52;
+  --accent: #D4C5F9;
+  --accent-foreground: #2E2A25;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: #E8E0D8;
+  --input: #E8E0D8;
+  --ring: #C5DEC5;
+  
+  /* Custom Spring Colors */
+  --sage: #C5DEC5;
+  --pink: #F2C4CE;
+  --lavender: #D4C5F9;
+  --peach: #FDDCB5;
+  --cream: #FAF6F1;
+  --wood-light: #C8A97E;
+  --wood-medium: #B89B6A;
+  --wood-dark: #A07850;
+  --text-primary: #2E2A25;
+  --text-secondary: #6B5E52;
+  
+  --radius: 0.75rem;
 }
 
 @theme inline {
+  --font-sans: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom colors */
+  --color-sage: var(--sage);
+  --color-pink: var(--pink);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --color-cream: var(--cream);
+  --color-wood-light: var(--wood-light);
+  --color-wood-medium: var(--wood-medium);
+  --color-wood-dark: var(--wood-dark);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Cherry Blossom Petal Animation */
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 50;
+  animation: petal-fall linear forwards;
+}
+
+.petal svg {
+  animation: petal-sway 3s ease-in-out infinite;
+}
+
+/* Wood texture styles */
+.wood-card {
+  background-color: #C8A97E;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.03) 2px,
+    rgba(255,255,255,0.03) 4px
+  );
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.08);
+}
+
+.wood-card-birch {
+  background-color: #D4BE95;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.05) 2px,
+    rgba(255,255,255,0.05) 4px
+  );
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.06);
+}
+
+.wood-card-walnut {
+  background-color: #A07850;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.02) 2px,
+    rgba(255,255,255,0.02) 4px
+  );
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.12);
+}
+
+.wood-card-oak {
+  background-color: #B89B6A;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    rgba(255,255,255,0.04) 2px,
+    rgba(255,255,255,0.04) 4px
+  );
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.08);
+}
+
+/* Frosted glass effect */
+.frosted-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--sage);
+  color: var(--text-primary);
 }
